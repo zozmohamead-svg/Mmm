@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز كتاب اللغة العربية</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(to bottom, #dfffdc, #ffffff);
+  text-align: center;
+  padding: 30px;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+h2 {
+  color: #2e8b57;
+}
+
+input, select {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #2e8b57;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 95%;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #256f46;
+}
+
+#msg {
+  margin-top: 15px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>📚 حجز كتاب اللغة العربية</h2>
+
+  <input type="text" id="name" placeholder="اسم الطالب">
+  
+  <input type="tel" id="phone" placeholder="رقم التليفون">
+  
+  <select id="grade">
+    <option value="">اختر السنة الدراسية</option>
+    <option value="أولى ثانوي">أولى ثانوي</option>
+    <option value="تانية ثانوي">تانية ثانوي</option>
+    <option value="تالتة ثانوي">تالتة ثانوي</option>
+  </select>
+
+  <button onclick="submitForm()">احجز الآن</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+function submitForm() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let grade = document.getElementById("grade").value;
+
+  if (name === "" || phone === "" || grade === "") {
+    document.getElementById("msg").innerHTML = "⚠️ من فضلك املى كل البيانات";
+    document.getElementById("msg").style.color = "red";
+    return;
+  }
+
+  document.getElementById("msg").innerHTML = "✅ تم الحجز بنجاح";
+  document.getElementById("msg").style.color = "green";
+}
+</script>
+
+</body>
+</html>
